@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Filtern</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav class="crumbs"><a href="index.html">← Startseite</a> · <b>Filtern</b> · <a href="join.html">INNER JOIN</a></nav>
+      <p class="eyebrow">Formel1DB · Kapitel 1</p>
+      <h1>Filtern<span>Mit WHERE genau die Zeilen finden, die du brauchst</span></h1>
+      <nav class="nav">
+        <a href="#teil1">Teil 1 · Verstehen</a>
+        <a href="#teil2">Teil 2 · Üben</a>
+        <a href="img/Formel1DB-Datenbankdiagramm.png" target="_blank">Datenbankdiagramm ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============================== TEIL 1 ============================== -->
+    <section id="teil1">
+      <h2 class="part"><span>Teil 1</span> Wie funktioniert ein Filter?</h2>
+
+      <div class="section">
+        <h3>1 · Aufbau einer Abfrage</h3>
+        <p>Eine Tabelle hat oft viele Zeilen – meistens brauchst du aber nur einige davon. Im <code>WHERE</code>-Teil steht die
+          <b>Bedingung</b>, die eine Zeile erfüllen muss, damit sie im Ergebnis landet.</p>
+        <pre class="sql">SELECT <i>Spalten</i>          -- was will ich sehen?
+FROM   <i>Tabelle</i>          -- woher kommen die Daten?
+<mark>WHERE  <i>Bedingung</i></mark>        -- welche Zeilen?
+ORDER BY <i>Spalte</i> DESC;   -- in welcher Reihenfolge?</pre>
+        <p>Der Server arbeitet die Teile übrigens <b>nicht</b> in der Reihenfolge ab, in der du sie schreibst:</p>
+        <div class="pipeline">
+          <div class="pipe"><b>FROM</b><small>Tabelle holen</small></div>
+          <div class="pipe hot"><b>WHERE</b><small>Zeilen filtern</small></div>
+          <div class="pipe"><b>SELECT</b><small>Spalten auswählen &amp; berechnen</small></div>
+          <div class="pipe"><b>DISTINCT</b><small>Doppelte entfernen</small></div>
+          <div class="pipe"><b>ORDER BY</b><small>sortieren</small></div>
+          <div class="pipe"><b>TOP (n)</b><small>die ersten n nehmen</small></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>2 · Animation: Die WHERE-Prüfstelle</h3>
+        <p>Jede Zeile muss an der Prüfstelle vorbei. Die Bedingung wird mit den Werten <b>dieser</b> Zeile ausgewertet:
+          <span class="truth true">TRUE</span> → ins Ergebnis, <span class="truth false">FALSE</span> oder
+          <span class="truth unknown">UNKNOWN</span> → raus. Wähle ein Beispiel und starte die Animation.</p>
+        <div id="filter-animation" class="panel"></div>
+      </div>
+
+      <div class="section">
+        <h3>3 · Spickzettel: Operatoren</h3>
+        <div class="cheats">
+          <div class="cheat"><b>= &lt;&gt; &lt; &gt; &lt;= &gt;=</b><code>F_Nummer &gt;= 20</code><p>Vergleiche. Ungleich schreibt man <code>&lt;&gt;</code>.</p></div>
+          <div class="cheat"><b>AND / OR</b><code>T_Motor = 'Ferrari' AND T_Gruendung &lt; 2000</code><p>AND: beide müssen stimmen. OR: mindestens eine.</p></div>
+          <div class="cheat"><b>BETWEEN … AND …</b><code>T_Gruendung BETWEEN 2000 AND 2020</code><p>Bereich, Grenzen inklusive.</p></div>
+          <div class="cheat"><b>IN (…)</b><code>La_Kontinent IN ('Asien', 'Ozeanien')</code><p>Kurzform für mehrere OR.</p></div>
+          <div class="cheat"><b>LIKE</b><code>F_Zuname LIKE 'S%'</code><p><code>%</code> = beliebig viele Zeichen, <code>_</code> = genau eines.</p></div>
+          <div class="cheat"><b>IS NULL</b><code>E_Platz IS NULL</code><p>Prüft auf „kein Wert“. Nie <code>= NULL</code>!</p></div>
+          <div class="cheat"><b>NOT</b><code>B_Reifen NOT IN ('Hard')</code><p>Kehrt um: NOT LIKE, NOT BETWEEN, NOT IN, IS NOT NULL.</p></div>
+          <div class="cheat"><b>ORDER BY / TOP</b><code>SELECT TOP (5) … ORDER BY B_Dauer_ms</code><p>Sortieren (ASC/DESC) und die ersten n Zeilen.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>4 · Filter-Werkstatt: Probier's selbst</h3>
+        <p>Stell dir eine Abfrage zusammen. Du siehst <b>alle</b> Zeilen der Tabelle mit ihrem Wahrheitswert – ausgefilterte Zeilen sind
+          durchgestrichen. Tipp: Probier auch mal <code>5,5</code> statt <code>5.5</code> oder Hochkommas bei einer Zahl.
+          <span class="muted">(Ergebnis und Boxenstopp enthalten hier nur den Monaco GP 2024.)</span></p>
+        <div id="filter-lab" class="panel"></div>
+      </div>
+
+      <div class="section">
+        <h3>5 · Berechnete Spalten und Funktionen</h3>
+        <p>Im <code>SELECT</code> kannst du nicht nur vorhandene Spalten anzeigen, sondern auch <b>neue berechnen</b> – mit
+          Rechenzeichen (<code>+ - * /</code>) oder Funktionen. Mit <code>AS</code> gibst du der neuen Spalte einen Namen.
+          <span class="calc-tag">Berechnete Spalten</span> sind grün markiert.</p>
+        <div id="function-lab" class="panel"></div>
+      </div>
+
+      <div class="section">
+        <h3>6 · DISTINCT: Doppelte weg</h3>
+        <p>Zeigst du nur <b>eine</b> Spalte an, wiederholen sich die Werte oft. <code>DISTINCT</code> direkt nach <code>SELECT</code>
+          zeigt jede unterschiedliche Zeile nur <b>einmal</b>. Gleiche Werte haben hier dieselbe Farbe.</p>
+        <div id="distinct-demo" class="panel"></div>
+      </div>
+
+      <div class="section">
+        <h3>7 · Merksätze</h3>
+        <div class="rules">
+          <div class="rule"><b>NULL ist nicht 0</b><p>NULL heißt „kein Wert / unbekannt“. Prüfen nur mit <code>IS NULL</code> / <code>IS NOT NULL</code>.</p></div>
+          <div class="rule"><b>Text in Hochkommas</b><p><code>'Mercedes'</code>, <code>'2024-05-01'</code> – Zahlen dagegen <b>ohne</b>: <code>5.5</code>.</p></div>
+          <div class="rule"><b>Dezimalpunkt</b><p>SQL rechnet „englisch“: <code>5.5</code>, nicht <code>5,5</code>.</p></div>
+          <div class="rule"><b>Datum</b><p>Immer als <code>'JJJJ-MM-TT'</code> schreiben, z. B. <code>'1998-01-01'</code>.</p></div>
+          <div class="rule"><b>AND vor OR</b><p>AND bindet stärker. Im Zweifel <b>Klammern</b> setzen.</p></div>
+          <div class="rule"><b>BETWEEN inklusive</b><p>Beide Grenzen gehören dazu.</p></div>
+          <div class="rule"><b>Ganzzahl-Division</b><p><code>7 / 2 = 3</code> – für Nachkommastellen durch <code>2.0</code> teilen.</p></div>
+          <div class="rule"><b>Groß/klein egal</b><p>In unserer DB ist <code>'mercedes'</code> = <code>'Mercedes'</code> (CI-Collation).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TEIL 2 ============================== -->
+    <section id="teil2">
+      <h2 class="part"><span>Teil 2</span> Übungen</h2>
+      <p>Löse die Aufgaben, klicke auf <b>Prüfen</b> – und erst wenn du nicht weiterkommst auf <b>Lösung anzeigen</b>.</p>
+      <div id="exercises" class="exercises"></div>
+      <a class="next-chapter" href="join.html">Weiter zu Kapitel 2: <b>INNER JOIN</b> →</a>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <a href="index.html">Startseite</a> · <a href="join.html">Kapitel 2: INNER JOIN →</a><br>
+    Daten: Formel1DB (fiktive Übungsdaten, Ergebnisse zufällig erzeugt) · kein offizielles Angebot der Formel 1
+  </footer>
+
+  <script src="js/common/data.js"></script>
+  <script src="js/common/tableView.js"></script>
+  <script src="js/common/stepPlayer.js"></script>
+  <script src="js/common/rowFlight.js"></script>
+  <script src="js/filter/sqlCondition.js"></script>
+  <script src="js/filter/filterScenarios.js"></script>
+  <script src="js/filter/filterAnimation.js"></script>
+  <script src="js/filter/filterLab.js"></script>
+  <script src="js/filter/functionLab.js"></script>
+  <script src="js/filter/functionExamples.js"></script>
+  <script src="js/filter/distinctDemo.js"></script>
+  <script src="js/exercises/exercise.js"></script>
+  <script src="js/exercises/clozeExercise.js"></script>
+  <script src="js/exercises/predictionQuiz.js"></script>
+  <script src="js/exercises/resultPickExercise.js"></script>
+  <script src="js/filter/filterExercises.js"></script>
+  <script src="js/filter/filterPage.js"></script>
+</body>
+</html>

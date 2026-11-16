@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Boxengasse</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero hero-landing">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow">SQL lernen · Formel1DB</p>
+      <h1>SQL Boxengasse<span>Abfragen verstehen und üben – mit Daten aus der Formel 1</span></h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="chapters" aria-label="Kapitel">
+      <a class="chapter" href="filter.html">
+        <span class="chapter-nr">01</span>
+        <h2>Filtern</h2>
+        <p class="chapter-sub">Eine Tabelle – genau die richtigen Zeilen</p>
+        <code class="chapter-sql">SELECT … FROM Fahrer<br><mark>WHERE F_Nummer &gt; 20</mark></code>
+        <ul>
+          <li>Animation: die WHERE-Prüfstelle</li>
+          <li>Operatoren: =, &lt;&gt;, BETWEEN, IN, LIKE, IS NULL</li>
+          <li>AND / OR und Klammern</li>
+          <li>Berechnete Spalten, Funktionen, DISTINCT</li>
+          <li>Filter-Werkstatt und 4 Übungen</li>
+        </ul>
+        <span class="chapter-go">Los geht's →</span>
+      </a>
+      <a class="chapter" href="join.html">
+        <span class="chapter-nr">02</span>
+        <h2>INNER JOIN</h2>
+        <p class="chapter-sub">Mehrere Tabellen zusammenführen</p>
+        <code class="chapter-sql">SELECT … FROM Fahrer f<br><mark>INNER JOIN Land l ON f.F_La_ID = l.La_ID</mark></code>
+        <ul>
+          <li>Animation: Zeile für Zeile verglichen</li>
+          <li>Fremdschlüssel und ON-Bedingung</li>
+          <li>Join-Ketten über mehrere Tabellen</li>
+          <li>Join-Labor zum Ausprobieren</li>
+          <li>4 Übungen, u. a. mit Drag &amp; Drop</li>
+        </ul>
+        <span class="chapter-go">Los geht's →</span>
+      </a>
+    </section>
+
+    <section class="section db-info">
+      <div>
+        <h3>Die Datenbank: Formel1DB</h3>
+        <p>Alle Beispiele verwenden dieselbe Datenbank mit den Saisonen 2023 und 2024. Fahrer, Teams und Strecken gibt es wirklich,
+          Ergebnisse, Rundenzeiten und Boxenstopps sind zufällig erzeugte Beispieldaten.</p>
+        <p class="disclaimer" role="note"><b>Fiktive Übungsdaten:</b> Ergebnisse, Platzierungen, Ausfälle, Rundenzeiten und
+          Boxenstopps sind zufällig erzeugt und entsprechen <b>nicht</b> der Realität. Diese Seite ist ein Unterrichtsmaterial und
+          <b>kein offizielles Angebot</b> – es besteht keine Verbindung zur Formula One Group, zu Teams oder Fahrern.</p>
+        <div class="table-chips">
+          <span>Land</span><span>Team</span><span>Fahrer</span><span>Saison</span><span>Vertrag</span><span>Strecke</span>
+          <span>Rennen</span><span>Status</span><span>Ergebnis</span><span>Rundenzeit</span><span>Boxenstopp</span>
+        </div>
+        <p class="muted">Tabellen und Spalten haben ein Kürzel als Präfix: <code>F_</code> = Fahrer, <code>T_</code> = Team,
+          <code>La_</code> = Land … Ein Fremdschlüssel wie <code>F_La_ID</code> heißt: „Spalte der Tabelle Fahrer, zeigt auf <code>La_ID</code>“.</p>
+      </div>
+      <a class="diagram" href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" title="Diagramm in voller Größe öffnen">
+        <img src="img/Formel1DB-Datenbankdiagramm.png" alt="Datenbankdiagramm der Formel1DB mit allen Tabellen und Fremdschlüsseln">
+        <span>Diagramm vergrößern ↗</span>
+      </a>
+    </section>
+
+    <section class="section">
+      <h3>So arbeitest du mit den Seiten</h3>
+      <div class="rules">
+        <div class="rule"><b>1 · Zuschauen</b><p>Starte die Animationen und verfolge Schritt für Schritt, was der Datenbankserver macht.</p></div>
+        <div class="rule"><b>2 · Ausprobieren</b><p>In Werkstatt und Labor stellst du selbst Abfragen zusammen – auch absichtlich falsche.</p></div>
+        <div class="rule"><b>3 · Üben</b><p>Löse die Übungen, klicke auf <b>Prüfen</b> und erst ganz zum Schluss auf <b>Lösung anzeigen</b>.</p></div>
+        <div class="rule"><b>4 · Echt ausführen</b><p>Probiere jede Abfrage danach im SQL Server mit der Formel1DB aus.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Daten: Formel1DB (fiktive Übungsdaten) · kein offizielles Angebot der Formel 1
+  </footer>
+</body>
+</html>

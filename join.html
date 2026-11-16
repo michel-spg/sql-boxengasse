@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL INNER JOIN</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav class="crumbs"><a href="index.html">← Startseite</a> · <a href="filter.html">Filtern</a> · <b>INNER JOIN</b></nav>
+      <p class="eyebrow">Formel1DB · Kapitel 2</p>
+      <h1>INNER JOIN<span>Daten aus mehreren Tabellen zusammenführen</span></h1>
+      <nav class="nav">
+        <a href="#teil1">Teil 1 · Verstehen</a>
+        <a href="#teil2">Teil 2 · Üben</a>
+        <a href="img/Formel1DB-Datenbankdiagramm.png" target="_blank">Datenbankdiagramm ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============================== TEIL 1 ============================== -->
+    <section id="teil1">
+      <h2 class="part"><span>Teil 1</span> Wie funktioniert ein INNER JOIN?</h2>
+
+      <div class="section">
+        <h3>1 · Das Problem</h3>
+        <div class="two-col">
+          <div>
+            <p>In der Tabelle <b>Fahrer</b> steht bei Lewis Hamilton <code>F_La_ID = 3</code>. Aber welches Land ist <b>3</b>?
+              Der Name des Landes steht in einer <b>anderen</b> Tabelle – in <b>Land</b>.</p>
+            <p>Die Spalte <code>F_La_ID</code> ist ein <b>Fremdschlüssel</b> (Foreign Key): Sie zeigt auf den
+              <b>Primärschlüssel</b> <code>La_ID</code> der Tabelle Land. Mit einem <b>JOIN</b> kleben wir die
+              passenden Zeilen beider Tabellen zu <b>einer</b> Ergebniszeile zusammen.</p>
+          </div>
+          <div class="fk-visual" aria-label="Fremdschlüssel zeigt auf Primärschlüssel">
+            <div class="mini-card"><small>Fahrer</small><b>Hamilton</b><span class="fk">F_La_ID = 3</span></div>
+            <div class="fk-arrow">→</div>
+            <div class="mini-card"><small>Land</small><span class="pk">La_ID = 3</span><b>Großbritannien</b></div>
+          </div>
+        </div>
+        <div class="syntax">
+          <pre class="sql">SELECT <i>Spalten</i>
+FROM   <i>Tabelle1</i> <i>alias1</i>
+INNER JOIN <i>Tabelle2</i> <i>alias2</i> ON <i>alias1</i>.<b class="fk">Fremdschlüssel</b> = <i>alias2</i>.<b class="pk">Primärschlüssel</b>
+WHERE  <i>Filter</i>;</pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>2 · Animation: Der Server vergleicht Zeile für Zeile</h3>
+        <p>Der Datenbankserver nimmt jede Zeile der linken Tabelle und vergleicht sie mit <b>jeder</b> Zeile der rechten Tabelle.
+          Nur wenn die <b>ON-Bedingung</b> stimmt, entsteht eine Ergebniszeile. Wähle ein Beispiel und starte die Animation.</p>
+        <div id="join-animation" class="panel"></div>
+      </div>
+
+      <div class="section">
+        <h3>3 · Merksätze</h3>
+        <div class="rules">
+          <div class="rule"><b>Nur mit Partner</b><p>INNER JOIN liefert nur Zeilen, die auf <b>beiden</b> Seiten einen Partner haben – die <b>Schnittmenge</b>.</p></div>
+          <div class="rule"><b>Mehrfach möglich</b><p>Hat eine Zeile mehrere Partner, kommt sie <b>mehrfach</b> vor (Großbritannien mit 3 Fahrern).</p></div>
+          <div class="rule"><b>ON = Fremdschlüssel</b><p>Die ON-Bedingung verbindet fast immer <b>Fremdschlüssel = Primärschlüssel</b>. Die Linien im Diagramm zeigen, welche.</p></div>
+          <div class="rule"><b>Reihenfolge egal</b><p><code>Fahrer JOIN Land</code> liefert dieselben Zeilen wie <code>Land JOIN Fahrer</code>.</p></div>
+          <div class="rule"><b>WHERE wie gewohnt</b><p>Filter aus Thema 1 funktionieren weiter – auch auf Spalten der gejointen Tabelle.</p></div>
+          <div class="rule"><b>Aliase</b><p>Kurze Aliase (<code>f</code>, <code>l</code>) sparen Tipparbeit und sind Pflicht, wenn eine Tabelle zweimal vorkommt.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>4 · Mehr als zwei Tabellen: die Join-Kette</h3>
+        <p>Ein Boxenstopp kennt den Fahrer <b>nicht direkt</b> – nur das Ergebnis, zu dem er gehört. Wir hangeln uns
+          deshalb über die Tabelle <b>Ergebnis</b> zum Fahrer. Jedes weitere <code>INNER JOIN</code> hängt eine Tabelle an.</p>
+        <div class="chain">
+          <div class="chain-node"><small>Boxenstopp b</small><code>B_E_ID</code></div>
+          <div class="chain-link"><code>b.B_E_ID = e.E_ID</code></div>
+          <div class="chain-node"><small>Ergebnis e</small><code>E_ID</code> · <code>E_F_ID</code></div>
+          <div class="chain-link"><code>e.E_F_ID = f.F_ID</code></div>
+          <div class="chain-node"><small>Fahrer f</small><code>F_ID</code> · <code>F_Zuname</code></div>
+        </div>
+        <pre class="sql">SELECT f.F_Zuname, b.B_Runde, b.B_Reifen
+FROM Boxenstopp b
+<mark>INNER JOIN Ergebnis e ON b.B_E_ID = e.E_ID</mark>
+<mark>INNER JOIN Fahrer f   ON e.E_F_ID = f.F_ID</mark>
+WHERE e.E_R_ID = 9;   -- Monaco 2024</pre>
+      </div>
+
+      <div class="section">
+        <h3>5 · Join-Labor: Probier's selbst</h3>
+        <p>Wähle zwei Tabellen und die Spalten der ON-Bedingung. Was passiert, wenn du die <b>falschen</b> Spalten vergleichst?
+          <span class="muted">(Ergebnis und Boxenstopp enthalten hier nur den Monaco GP 2024, Vertrag nur 2024.)</span></p>
+        <div id="join-lab" class="panel"></div>
+      </div>
+    </section>
+
+    <!-- ============================== TEIL 2 ============================== -->
+    <section id="teil2">
+      <h2 class="part"><span>Teil 2</span> Übungen</h2>
+      <p>Löse die Aufgaben, klicke auf <b>Prüfen</b> – und erst wenn du nicht weiterkommst auf <b>Lösung anzeigen</b>.</p>
+      <div id="exercises" class="exercises"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <a href="filter.html">← Kapitel 1: Filtern</a> · <a href="index.html">Startseite</a><br>
+    Daten: Formel1DB (fiktive Übungsdaten, Ergebnisse zufällig erzeugt) · kein offizielles Angebot der Formel 1
+  </footer>
+
+  <script src="js/common/data.js"></script>
+  <script src="js/common/tableView.js"></script>
+  <script src="js/common/stepPlayer.js"></script>
+  <script src="js/common/rowFlight.js"></script>
+  <script src="js/join/joinEngine.js"></script>
+  <script src="js/join/joinScenarios.js"></script>
+  <script src="js/join/joinAnimation.js"></script>
+  <script src="js/join/joinLab.js"></script>
+  <script src="js/exercises/exercise.js"></script>
+  <script src="js/exercises/dragMatchExercise.js"></script>
+  <script src="js/exercises/onConditionExercise.js"></script>
+  <script src="js/exercises/predictionQuiz.js"></script>
+  <script src="js/exercises/joinPathExercise.js"></script>
+  <script src="js/join/joinExercises.js"></script>
+  <script src="js/join/joinPage.js"></script>
+</body>
+</html>
