@@ -290,6 +290,15 @@ select, input.txt { max-width: 100%; }
 .diagram { display: block; text-align: center; color: var(--muted); font-size: .9rem; }
 .diagram img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
 
+/* ---------- Legal page ---------- */
+.hero-small { padding-bottom: 28px; }
+.hero-small h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+.legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; }
+.legal dt { font-weight: 700; }
+.legal dd { margin: 0; }
+.legal a { color: var(--red); }
+@media (max-width: 520px) { .legal dl { grid-template-columns: 1fr; } .legal dd { margin-bottom: 8px; } }
+
 /* ---------- Filter page ---------- */
 .pipeline { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 .pipe {

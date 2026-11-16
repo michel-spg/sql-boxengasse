@@ -23,9 +23,10 @@ Keine Installation, kein Build, keine externen Requests – die App läuft kompl
 
 Die App wird direkt aus dem Branch `main` veröffentlicht – ohne Build-Schritt.
 
-1. Repository auf GitHub anlegen (öffentlich) und `main` pushen.
-2. **Settings → Pages → Build and deployment**: *Source* = „Deploy from a branch“, *Branch* = `main`, Ordner `/ (root)`.
-3. Nach ca. 1 Minute ist die App unter `https://<benutzer>.github.io/<repo>/` erreichbar.
+1. Angaben in `impressum.html` prüfen (Offenlegung nach § 25 MedienG: Name und Wohnort des Medieninhabers).
+2. Repository auf GitHub anlegen (öffentlich) und `main` pushen.
+3. **Settings → Pages → Build and deployment**: *Source* = „Deploy from a branch“, *Branch* = `main`, Ordner `/ (root)`.
+4. Nach ca. 1 Minute ist die App unter `https://<benutzer>.github.io/<repo>/` erreichbar.
 
 Jeder weitere Push auf `main` aktualisiert die Seite automatisch.
 
@@ -61,6 +62,7 @@ Jedes Kapitel hat denselben Aufbau: **Teil 1 – Verstehen** (Erklärung, Animat
 index.html            Startseite mit den Kapiteln
 filter.html           Kapitel 01
 join.html             Kapitel 02
+impressum.html        Offenlegung (§ 25 MedienG), Datenschutz, Hinweis zu den Daten
 css/styles.css        gemeinsames Stylesheet (@font-face, Design-Tokens in :root)
 fonts/                Schriftdateien (woff2) + Lizenzen
 img/                  Datenbankdiagramm
