@@ -8,15 +8,25 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="hero hero-small">
-    <div class="checker" aria-hidden="true"></div>
-    <div class="wrap">
-      <nav class="crumbs"><a href="index.html">← Startseite</a> · <b>Impressum</b></nav>
-      <h1>Impressum<span>Offenlegung, Datenschutz und Hinweise</span></h1>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
+      <nav class="chapter-nav" aria-label="Kapitel">
+        <a href="filter.html"><span class="nr">01</span> Filtern</a>
+        <a href="join.html"><span class="nr">02</span> INNER JOIN</a>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap legal">
+  <div class="hero hero-small">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>Impressum<span>Offenlegung, Datenschutz und Hinweise</span></h1>
+    </div>
+  </div>
+
+  <main id="main" class="wrap legal">
     <section class="section">
       <h3>Offenlegung gemäß § 25 Mediengesetz</h3>
       <dl>
@@ -39,7 +49,7 @@
         jeweiligen Inhabern.</p>
     </section>
 
-    <section class="section">
+    <section class="section" id="datenschutz">
       <h3>Datenschutz</h3>
       <p>Diese Webapp selbst verarbeitet <b>keine personenbezogenen Daten</b>: Es gibt keine Anmeldung, keine Cookies, kein
         Tracking und keine Analyse-Werkzeuge. Schriften und alle anderen Dateien werden vom selben Server geladen, es werden
@@ -59,8 +69,31 @@
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <a href="index.html">Startseite</a> · <a href="filter.html">Filtern</a> · <a href="join.html">INNER JOIN</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <nav aria-labelledby="ft-kapitel">
+        <h2 id="ft-kapitel">Kapitel</h2>
+        <ul>
+          <li><a href="index.html">Übersicht</a></li>
+          <li><a href="filter.html">01 Filtern</a></li>
+          <li><a href="join.html">02 INNER JOIN</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Material</h2>
+        <ul>
+          <li><a href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" rel="noopener">Datenbankdiagramm <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <nav aria-labelledby="ft-recht">
+        <h2 id="ft-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html" aria-current="page">Impressum</a></li>
+          <li><a href="impressum.html#datenschutz">Datenschutz</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap"><p class="footer-note">Formel1DB mit fiktiven Übungsdaten – Ergebnisse zufällig erzeugt · kein offizielles Angebot der Formel 1</p></div>
   </footer>
 </body>
 </html>

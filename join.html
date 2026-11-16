@@ -7,21 +7,33 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="checker" aria-hidden="true"></div>
-    <div class="wrap">
-      <nav class="crumbs"><a href="index.html">← Startseite</a> · <a href="filter.html">Filtern</a> · <b>INNER JOIN</b></nav>
-      <p class="eyebrow">Formel1DB · Kapitel 2</p>
-      <h1>INNER JOIN<span>Daten aus mehreren Tabellen zusammenführen</span></h1>
-      <nav class="nav">
-        <a href="#teil1">Teil 1 · Verstehen</a>
-        <a href="#teil2">Teil 2 · Üben</a>
-        <a href="img/Formel1DB-Datenbankdiagramm.png" target="_blank">Datenbankdiagramm ↗</a>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
+      <nav class="chapter-nav" aria-label="Kapitel">
+        <a href="filter.html"><span class="nr">01</span> Filtern</a>
+        <a href="join.html" aria-current="page"><span class="nr">02</span> INNER JOIN</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <div class="hero">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow">Formel1DB · Kapitel 2</p>
+      <h1>INNER JOIN<span>Daten aus mehreren Tabellen zusammenführen</span></h1>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="Auf dieser Seite">
+    <div class="wrap subnav-in">
+      <a href="#teil1">Teil 1<span class="sub-long"> · Verstehen</span></a>
+      <a href="#teil2">Teil 2<span class="sub-long"> · Üben</span></a>
+      <a class="subnav-ext" href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" rel="noopener"><span class="sub-long">Datenbankdiagramm</span><span class="sub-short">Diagramm</span> <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
     <!-- ============================== TEIL 1 ============================== -->
     <section id="teil1">
       <h2 class="part"><span>Teil 1</span> Wie funktioniert ein INNER JOIN?</h2>
@@ -103,11 +115,34 @@ WHERE e.E_R_ID = 9;   -- Monaco 2024</pre>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <a href="filter.html">← Kapitel 1: Filtern</a> · <a href="index.html">Startseite</a><br>
-    Daten: Formel1DB (fiktive Übungsdaten, Ergebnisse zufällig erzeugt) · kein offizielles Angebot der Formel 1 · <a href="impressum.html">Impressum</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <nav aria-labelledby="ft-kapitel">
+        <h2 id="ft-kapitel">Kapitel</h2>
+        <ul>
+          <li><a href="index.html">Übersicht</a></li>
+          <li><a href="filter.html">01 Filtern</a></li>
+          <li><a href="join.html" aria-current="page">02 INNER JOIN</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Material</h2>
+        <ul>
+          <li><a href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" rel="noopener">Datenbankdiagramm <span aria-hidden="true">↗</span></a>
+        </ul>
+      </div>
+      <nav aria-labelledby="ft-recht">
+        <h2 id="ft-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="impressum.html#datenschutz">Datenschutz</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap"><p class="footer-note">Formel1DB mit fiktiven Übungsdaten – Ergebnisse zufällig erzeugt · kein offizielles Angebot der Formel 1</p></div>
   </footer>
 
+  <script src="js/common/nav.js"></script>
   <script src="js/common/data.js"></script>
   <script src="js/common/tableView.js"></script>
   <script src="js/common/stepPlayer.js"></script>

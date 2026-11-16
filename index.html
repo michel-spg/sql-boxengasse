@@ -7,15 +7,26 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="hero hero-landing">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html" aria-current="page"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
+      <nav class="chapter-nav" aria-label="Kapitel">
+        <a href="filter.html"><span class="nr">01</span> Filtern</a>
+        <a href="join.html"><span class="nr">02</span> INNER JOIN</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero hero-landing">
     <div class="checker" aria-hidden="true"></div>
     <div class="wrap">
       <p class="eyebrow">SQL lernen · Formel1DB</p>
       <h1>SQL Boxengasse<span>Abfragen verstehen und üben – mit Daten aus der Formel 1</span></h1>
     </div>
-  </header>
+  </div>
 
-  <main class="wrap">
+  <main id="main" class="wrap">
     <section class="chapters" aria-label="Kapitel">
       <a class="chapter" href="filter.html">
         <span class="chapter-nr">01</span>
@@ -59,7 +70,7 @@
           <span>Land</span><span>Team</span><span>Fahrer</span><span>Saison</span><span>Vertrag</span><span>Strecke</span>
           <span>Rennen</span><span>Status</span><span>Ergebnis</span><span>Rundenzeit</span><span>Boxenstopp</span>
         </div>
-        <p class="muted">Tabellen und Spalten haben ein Kürzel als Präfix: <code>F_</code> = Fahrer, <code>T_</code> = Team,
+        <p class="muted">Jede Spalte trägt das Kürzel ihrer Tabelle als Präfix: <code>F_</code> = Fahrer, <code>T_</code> = Team,
           <code>La_</code> = Land … Ein Fremdschlüssel wie <code>F_La_ID</code> heißt: „Spalte der Tabelle Fahrer, zeigt auf <code>La_ID</code>“.</p>
       </div>
       <a class="diagram" href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" title="Diagramm in voller Größe öffnen">
@@ -79,8 +90,31 @@
     </section>
   </main>
 
-  <footer class="wrap footer">
-    Daten: Formel1DB (fiktive Übungsdaten) · kein offizielles Angebot der Formel 1 · <a href="impressum.html">Impressum</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <nav aria-labelledby="ft-kapitel">
+        <h2 id="ft-kapitel">Kapitel</h2>
+        <ul>
+          <li><a href="index.html" aria-current="page">Übersicht</a></li>
+          <li><a href="filter.html">01 Filtern</a></li>
+          <li><a href="join.html">02 INNER JOIN</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Material</h2>
+        <ul>
+          <li><a href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" rel="noopener">Datenbankdiagramm <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <nav aria-labelledby="ft-recht">
+        <h2 id="ft-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="impressum.html#datenschutz">Datenschutz</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap"><p class="footer-note">Formel1DB mit fiktiven Übungsdaten – Ergebnisse zufällig erzeugt · kein offizielles Angebot der Formel 1</p></div>
   </footer>
 </body>
 </html>
