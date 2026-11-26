@@ -2,7 +2,9 @@
  * Cloze test: each line is a task plus a piece of SQL with one gap; the student
  * chooses the right fragment from a drop-down.
  *
- * config.items: [{task, before, after, options: [string], answer: string, why}]
+ * config.items: [{task, before, after, options: [string], answer: string, why, tip?}]
+ *  - why: explanation, only shown with the solution
+ *  - tip: optional hint without the answer, shown after a wrong choice
  */
 class ClozeExercise extends Exercise {
   renderBody(body) {
@@ -19,6 +21,7 @@ class ClozeExercise extends Exercise {
             ${it.after ? `<code>${esc(it.after)}</code>` : ''}
             <span class="mark"></span>
           </div>
+          ${it.tip ? `<p class="tip" hidden>${it.tip}</p>` : ''}
           <p class="why" hidden>${it.why}</p>
         </div>`).join('')}
     </div>`;
@@ -34,6 +37,8 @@ class ClozeExercise extends Exercise {
       row.classList.toggle('right', ok);
       row.classList.toggle('wrong', value !== '' && !ok);
       row.querySelector('.mark').textContent = value === '' ? '' : ok ? '✔' : '✘';
+      const tip = row.querySelector('.tip');
+      if (tip) tip.hidden = ok || value === '' || !row.querySelector('.why').hidden;
     });
     const total = this.config.items.length;
     return correct === total
@@ -46,6 +51,7 @@ class ClozeExercise extends Exercise {
       const row = this.body.querySelector(`[data-i="${i}"]`);
       row.querySelector('select').value = it.answer;
       row.querySelector('.why').hidden = false;
+      if (row.querySelector('.tip')) row.querySelector('.tip').hidden = true;
     });
     this.evaluate();
   }

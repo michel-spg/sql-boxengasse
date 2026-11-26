@@ -218,6 +218,10 @@ select, input.txt { max-width: 100%; }
 .facts { margin: 4px 0; color: var(--muted); }
 .mark { font-weight: 900; margin-left: 8px; color: var(--state, inherit); }
 .why { display: block; margin: 6px 0 0; font-style: italic; }
+.tip { display: block; margin: 6px 0 0; color: #92400e; }
+.tip::before { content: '💡 '; }
+/* explanations and tips stay hidden until "Prüfen" / "Lösung anzeigen" (display: block above would override [hidden]) */
+.why[hidden], .tip[hidden] { display: none; }
 
 /* puzzle */
 .pz-slots { display: flex; flex-direction: column; gap: 6px; }

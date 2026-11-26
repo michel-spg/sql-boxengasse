@@ -2,7 +2,9 @@
  * Prediction quiz: students predict a value without executing the query –
  * e.g. the number of result rows or the result of a function call.
  *
- * config.questions: [{sql, facts?, table?, label?, answer, why}]
+ * config.questions: [{sql, facts?, table?, label?, answer, why, tip?}]
+ *  - why:    explanation, only shown with the solution
+ *  - tip:    optional hint without the answer, shown after a wrong answer
  *  - answer: number (compared numerically, decimal comma allowed) or string
  *            (compared after trimming and removing surrounding quotes, case sensitive)
  *  - table:  optional {title, columns, rows} shown as input data
@@ -19,6 +21,7 @@ class PredictionQuiz extends Exercise {
           <label>${q.label ?? 'Zeilen im Ergebnis'}:
             <input class="${typeof q.answer === 'number' ? 'num' : 'txt'}" autocomplete="off" spellcheck="false"></label>
           <span class="mark"></span>
+          ${q.tip ? `<p class="tip" hidden>${q.tip}</p>` : ''}
           <p class="why" hidden>${q.why}</p>
         </li>`).join('')}
     </ol>`;
@@ -37,6 +40,8 @@ class PredictionQuiz extends Exercise {
       li.querySelector('.mark').textContent = value === '' ? '' : ok ? '✔' : '✘';
       li.classList.toggle('right', ok);
       li.classList.toggle('wrong', value !== '' && !ok);
+      const tip = li.querySelector('.tip');
+      if (tip) tip.hidden = ok || value === '' || !li.querySelector('.why').hidden;
     });
     const total = this.config.questions.length;
     return correct === total
@@ -49,6 +54,7 @@ class PredictionQuiz extends Exercise {
       const li = this.body.querySelector(`[data-q="${i}"]`);
       li.querySelector('input').value = q.answer;
       li.querySelector('.why').hidden = false;
+      if (li.querySelector('.tip')) li.querySelector('.tip').hidden = true;
     });
     this.evaluate();
   }
