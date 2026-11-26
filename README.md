@@ -42,6 +42,7 @@ Jeder weitere Push auf `main` aktualisiert die Seite automatisch.
 |---|---|---|---|---|
 | 01 | `filter.html` | Filtern (`WHERE`) | WHERE-Prüfstelle (Animation), Operatoren, AND/OR, NULL, Filter-Werkstatt, Funktionen & berechnete Spalten, DISTINCT | 4 |
 | 02 | `join.html` | `INNER JOIN` | Join-Animation (Nested Loop), Fremdschlüssel/ON, Join-Kette, Join-Labor | 4 |
+| 03 | `outerjoin.html` | `LEFT/RIGHT/FULL JOIN` | Animation mit Umschalter INNER/LEFT/RIGHT/FULL (Auffüllen mit NULL), Ergebnis-Streifen, Muster `LEFT JOIN … IS NULL`, COALESCE, Fangfrage, ON-vs-WHERE-Falle, Outer-Join-Labor | 4 |
 
 Jedes Kapitel hat denselben Aufbau: **Teil 1 – Verstehen** (Erklärung, Animation, Labor, Merksätze) und
 **Teil 2 – Üben** (4 Übungen, leicht → schwer).
@@ -62,6 +63,7 @@ Jedes Kapitel hat denselben Aufbau: **Teil 1 – Verstehen** (Erklärung, Animat
 index.html            Startseite mit den Kapiteln
 filter.html           Kapitel 01
 join.html             Kapitel 02
+outerjoin.html        Kapitel 03
 impressum.html        Offenlegung (§ 25 MedienG), Datenschutz, Hinweis zu den Daten
 css/styles.css        gemeinsames Stylesheet (@font-face, Design-Tokens in :root)
 fonts/                Schriftdateien (woff2) + Lizenzen
@@ -74,17 +76,19 @@ js/common/            von allen Kapiteln genutzt
   rowFlight.js        "fliegende" Zeilen ins Ergebnis
 js/exercises/         Übungstypen (Basisklasse Exercise + Unterklassen)
 js/filter/            Kapitel 01 (Animation, Labore, Übungskatalog, filterPage.js)
-js/join/              Kapitel 02 (Animation, Labor, Übungskatalog, joinPage.js)
+js/join/              Kapitel 02 (Animation, Labor, Übungskatalog, joinPage.js);
+                      JoinEngine/JoinAnimation/JoinLab können auch OUTER JOINs (Option joinTypes)
+js/outerjoin/         Kapitel 03 (Szenarien, Übungskatalog, outerJoinPage.js)
 ```
 
 ### Übungstypen (`js/exercises/`)
 
 | Klasse | Art | verwendet in |
 |---|---|---|
-| `ClozeExercise` | Lückentext mit Auswahlfeld | 01 |
-| `PredictionQuiz` | Ergebnis vorhersagen (Zeilenanzahl oder Wert) | 01, 02 |
-| `ResultPickExercise` | Ergebniszeilen anklicken | 01 |
-| `DragMatchExercise` | Karten per Drag & Drop zuordnen | 02 |
+| `ClozeExercise` | Lückentext mit Auswahlfeld | 01, 03 |
+| `PredictionQuiz` | Ergebnis vorhersagen (Zeilenanzahl oder Wert) | 01, 02, 03 |
+| `ResultPickExercise` | Ergebniszeilen anklicken | 01, 03 |
+| `DragMatchExercise` | Karten per Drag & Drop zuordnen | 02, 03 |
 | `OnConditionExercise` | ON-Bedingung per Auswahl ergänzen | 02 |
 | `JoinPathExercise` | Join-Pfad durch Anklicken der Tabellen | 02 |
 
@@ -118,3 +122,6 @@ Antworten in Übungen, die sich auf die ganze DB beziehen, wurden gegen diese Da
 
 - **Kapitel 01 – Filtern:** Seite `filter.html`, `SqlCondition` mit dreiwertiger Logik (TRUE/FALSE/UNKNOWN).
 - **Kapitel 02 – INNER JOIN:** Seite `join.html`, Join-Animation und Join-Labor.
+- **Kapitel 03 – OUTER JOIN:** Seite `outerjoin.html`. `JoinEngine.join(…, type)` mit INNER/LEFT/RIGHT/FULL,
+  `JoinAnimation` und `JoinLab` mit Option `joinTypes` (ohne Option unverändert wie in Kapitel 02),
+  `RowFlight` akzeptiert `null` für die aufgefüllte Seite. Topbar zeigt auf schmalen Bildschirmen „INNER“/„OUTER“.

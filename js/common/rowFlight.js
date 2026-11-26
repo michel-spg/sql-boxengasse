@@ -4,8 +4,9 @@
  */
 class RowFlight {
   /**
-   * @param {HTMLTableRowElement[]} sources rows to copy; with two sources each ghost
-   *        lands on one half of the target (left/right), with one it covers the whole row
+   * @param {(HTMLTableRowElement|null)[]} sources rows to copy; with two sources each ghost
+   *        lands on one half of the target (left/right), with one it covers the whole row.
+   *        A null entry keeps its half empty (OUTER JOIN: the side filled with NULL)
    * @param {HTMLTableRowElement} target row in the result table
    * @param {number} duration milliseconds
    */
@@ -14,6 +15,7 @@ class RowFlight {
     const to = target.getBoundingClientRect();
     const part = to.width / sources.length;
     const flights = sources.map((source, i) => {
+      if (!source) return Promise.resolve();
       const from = source.getBoundingClientRect();
       const ghost = document.createElement('div');
       ghost.className = `ghost ${i === 0 ? 'ghost-left' : 'ghost-right'}`;

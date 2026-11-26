@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL OUTER JOIN</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
+      <nav class="chapter-nav" aria-label="Kapitel">
+        <a href="filter.html"><span class="nr">01</span> Filtern</a>
+        <a href="join.html"><span class="nr">02</span> INNER<span class="nav-long"> JOIN</span></a>
+        <a href="outerjoin.html" aria-current="page"><span class="nr">03</span> OUTER<span class="nav-long"> JOIN</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow">Formel1DB · Kapitel 3</p>
+      <h1>OUTER JOIN<span>Auch die Zeilen ohne Partner behalten</span></h1>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="Auf dieser Seite">
+    <div class="wrap subnav-in">
+      <a href="#teil1">Teil 1<span class="sub-long"> · Verstehen</span></a>
+      <a href="#teil2">Teil 2<span class="sub-long"> · Üben</span></a>
+      <a class="subnav-ext" href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" rel="noopener"><span class="sub-long">Datenbankdiagramm</span><span class="sub-short">Diagramm</span> <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <!-- ============================== TEIL 1 ============================== -->
+    <section id="teil1">
+      <h2 class="part"><span>Teil 1</span> Wie funktioniert ein OUTER JOIN?</h2>
+
+      <div class="section">
+        <h3>1 · Das Problem: Der INNER JOIN verliert Zeilen</h3>
+        <div class="two-col">
+          <div>
+            <p>Aus Kapitel 2 weißt du: <code>Land INNER JOIN Fahrer</code> liefert nur Länder, die einen Fahrer <b>haben</b>.
+              Österreich hat keinen – es taucht im Ergebnis gar nicht auf.</p>
+            <p>Was aber, wenn genau diese Zeilen interessant sind? <b>„Welche Länder haben keinen Fahrer?“</b> kann ein
+              INNER JOIN nie beantworten. Dafür gibt es den <b>OUTER JOIN</b>: Er behält die Zeilen <b>ohne Partner</b> und
+              füllt die Spalten der anderen Tabelle mit <span class="null">NULL</span> auf.</p>
+          </div>
+          <div class="outer-visual" aria-label="Österreich hat keinen Partner: INNER JOIN verwirft die Zeile, LEFT JOIN füllt mit NULL auf">
+            <div class="mini-card"><small>Land</small><span class="pk">La_ID = 17</span><b>Österreich</b></div>
+            <div class="outer-ways">
+              <div class="outer-way"><span class="way-kw">INNER JOIN</span><span class="way-res bad">✘ Zeile fällt weg</span></div>
+              <div class="outer-way"><span class="way-kw">LEFT JOIN</span><span class="way-res good">Österreich | <span class="null">NULL</span> | <span class="null">NULL</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="syntax">
+          <pre class="sql">SELECT <i>Spalten</i>
+FROM   <i>Tabelle1</i> <i>alias1</i>                    <i>-- aus dieser Tabelle ALLE Zeilen</i>
+<mark>LEFT</mark> [OUTER] JOIN <i>Tabelle2</i> <i>alias2</i> ON <i>alias1</i>.<b class="pk">Primärschlüssel</b> = <i>alias2</i>.<b class="fk">Fremdschlüssel</b>
+WHERE  <i>Filter</i>;</pre>
+          <p class="muted">Das Wort <code>OUTER</code> darf man weglassen: <code>LEFT JOIN</code> = <code>LEFT OUTER JOIN</code>.
+            Genauso ist <code>JOIN</code> allein ein <code>INNER JOIN</code>.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>2 · Animation: Kein Partner? Dann mit NULL auffüllen!</h3>
+        <p>Der Server arbeitet wie beim INNER JOIN: Jede Zeile links wird mit jeder Zeile rechts verglichen. Neu ist nur, was
+          mit Zeilen <b>ohne Treffer</b> passiert. Wähle die <b>Join-Art</b> und vergleiche die Ergebnisse auf denselben Daten.</p>
+        <div id="outer-animation" class="panel"></div>
+      </div>
+
+      <div class="section">
+        <h3>3 · LEFT, RIGHT, FULL im Überblick</h3>
+        <p>Jedes Join-Ergebnis besteht aus bis zu drei Teilen. Die Join-Art entscheidet, welche Teile dabei sind:</p>
+        <div class="tbl-scroll">
+          <table class="data bands">
+            <thead>
+              <tr><th>Join-Art</th><th><span class="band band-hit"></span>Treffer</th>
+                <th><span class="band band-left"></span>Zeilen links ohne Partner<br><small>(rechts NULL)</small></th>
+                <th><span class="band band-right"></span>Zeilen rechts ohne Partner<br><small>(links NULL)</small></th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>INNER JOIN</code></td><td class="yes">✔</td><td class="no">–</td><td class="no">–</td></tr>
+              <tr><td><code>LEFT JOIN</code></td><td class="yes">✔</td><td class="yes">✔</td><td class="no">–</td></tr>
+              <tr><td><code>RIGHT JOIN</code></td><td class="yes">✔</td><td class="no">–</td><td class="yes">✔</td></tr>
+              <tr><td><code>FULL JOIN</code></td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rules compare-rules">
+          <div class="rule"><b>Links = vor dem JOIN</b><p>„Links“ ist die Tabelle, die <b>vor</b> dem Wort JOIN steht (meist nach FROM).
+            „Rechts“ ist die Tabelle dahinter.</p></div>
+          <div class="rule"><b>RIGHT = gespiegelter LEFT</b><p><code>Fahrer RIGHT JOIN Land</code> liefert dasselbe wie
+            <code>Land LEFT JOIN Fahrer</code>. Tipp: Schreib immer LEFT JOIN und stell die „Alles“-Tabelle nach vorne.</p></div>
+          <div class="rule"><b>FULL – selten gebraucht</b><p>Hat jeder Fahrer ein Land (Fremdschlüssel NOT NULL), gibt es auf der
+            Fahrer-Seite nie Zeilen ohne Partner. FULL liefert dann dasselbe wie LEFT von der Land-Seite.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>4 · Das wichtigste Muster: Zeilen <i>ohne</i> Partner finden</h3>
+        <div class="two-col">
+          <div>
+            <p>Die häufigste Frage für einen OUTER JOIN lautet: <b>„Welche … haben kein(e) …?“</b> Die Lösung hat immer zwei Teile:</p>
+            <ol class="steps">
+              <li><b>LEFT JOIN</b> – die Tabelle mit dem <b class="pk-text">Primärschlüssel</b> (Land) steht links, damit alle Länder bleiben.</li>
+              <li><b>WHERE … IS NULL</b> – nur die aufgefüllten Zeilen behalten.</li>
+            </ol>
+            <p><b>Welche Spalte prüfen?</b> Eine Spalte der <b>rechten</b> Tabelle, die in echten Daten <b>nie</b> NULL ist –
+              am sichersten die Spalte aus der ON-Bedingung (<code>f.F_La_ID</code>) oder der Primärschlüssel (<code>f.F_ID</code>).
+              Nicht geeignet sind Spalten, die auch sonst NULL sein dürfen.</p>
+          </div>
+          <div>
+            <pre class="sql">SELECT l.La_Name
+FROM Land l
+<mark>LEFT JOIN</mark> Fahrer f ON l.La_ID = f.F_La_ID
+<mark>WHERE f.F_La_ID IS NULL</mark>;
+<i>-- 7 Länder ohne Fahrer:</i>
+<i>-- Italien, Österreich, Schweiz, Bahrain,</i>
+<i>-- Saudi-Arabien, Belgien, Brasilien</i></pre>
+          </div>
+        </div>
+        <div class="decide">
+          <h4>INNER oder OUTER? Frag dich: Welche Tabelle steht im Vordergrund?</h4>
+          <div class="decide-grid">
+            <div class="decide-card"><small>Tabelle mit dem <span class="fk">Fremdschlüssel</span></small>
+              <p>„Zeige alle <b>Fahrer</b> mit ihrem Land.“ Jeder Fahrer hat ein Land.</p><b>→ INNER JOIN</b></div>
+            <div class="decide-card"><small>Tabelle mit dem <span class="pk">Primärschlüssel</span></small>
+              <p>„Zeige alle <b>Länder</b> – mit ihren Fahrern, falls es welche gibt.“</p><b>→ LEFT JOIN, Land links</b></div>
+            <div class="decide-card"><small>„Welche … haben <b>kein</b> …?“</small>
+              <p>„Welche <b>Länder</b> haben keinen Fahrer?“</p><b>→ LEFT JOIN + WHERE … IS NULL</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>5 · NULL lesbar machen: COALESCE</h3>
+        <div class="two-col">
+          <div>
+            <p>Ein OUTER JOIN liefert viele <span class="null">NULL</span>-Felder. Für eine Liste, die Menschen lesen, ist ein
+              Text wie <b>„kein Fahrer“</b> schöner.</p>
+            <p><code>COALESCE(wert1, wert2, …)</code> liefert den <b>ersten</b> Wert, der <b>nicht NULL</b> ist.
+              Ist der Zuname NULL, kommt also der Ersatztext.</p>
+          </div>
+          <pre class="sql">SELECT l.La_Name,
+       <mark>COALESCE(f.F_Zuname, 'kein Fahrer')</mark> AS Fahrer
+FROM Land l
+LEFT JOIN Fahrer f ON l.La_ID = f.F_La_ID
+WHERE l.La_Kontinent = 'Europa';
+<i>-- … Spanien    | Sainz</i>
+<i>--     Österreich | kein Fahrer …</i></pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>6 · Zwei Fallen</h3>
+        <div class="traps">
+          <div class="trap">
+            <h4>Falle 1 · Fangfrage: Nicht jedes „kein“ braucht einen JOIN</h4>
+            <p>„Welche Fahrer wurden in Monaco 2024 <b>nicht klassiert</b>?“ klingt nach „ohne Partner“. Die fehlende
+              Information steht aber in <b>derselben</b> Tabelle: <code>E_Platz</code> ist bei Ausfällen NULL.</p>
+            <pre class="sql small">SELECT E_F_ID, E_Runden
+FROM Ergebnis
+WHERE E_R_ID = 9 AND <mark>E_Platz IS NULL</mark>;   <i>-- 2 Zeilen, kein JOIN!</i></pre>
+            <p class="muted">Faustregel: OUTER JOIN nur, wenn die Frage einen <b>fehlenden Partner in einer anderen Tabelle</b> meint.</p>
+          </div>
+          <div class="trap">
+            <h4>Falle 2 · Filter auf die rechte Tabelle gehört ins ON <span class="level level-schwer">Profi</span></h4>
+            <p>„Welche Strecken wurden <b>2023</b> nicht befahren?“ Steht <code>R_Sa_Jahr = 2023</code> im WHERE, fliegen die
+              aufgefüllten Zeilen wieder raus – ihr Jahr ist ja NULL. Aus dem LEFT JOIN wird heimlich ein INNER JOIN.</p>
+            <div class="trap-compare">
+              <pre class="sql small bad-sql">SELECT s.S_Name
+FROM Strecke s
+LEFT JOIN Rennen r ON s.S_ID = r.R_S_ID
+WHERE <mark>r.R_Sa_Jahr = 2023</mark>
+  AND r.R_ID IS NULL;   <i>-- 0 Zeilen ✘</i></pre>
+              <pre class="sql small good-sql">SELECT s.S_Name
+FROM Strecke s
+LEFT JOIN Rennen r ON s.S_ID = r.R_S_ID
+                  <mark>AND r.R_Sa_Jahr = 2023</mark>
+WHERE r.R_ID IS NULL;   <i>-- 2 Zeilen ✔</i></pre>
+            </div>
+            <p class="muted">Im ON bestimmt der Filter, <b>wer als Partner zählt</b>. Im WHERE wird erst <b>nach</b> dem Auffüllen
+              gefiltert. Ergebnis: Jeddah und Suzuka.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>7 · Merksätze</h3>
+        <div class="rules">
+          <div class="rule"><b>Alles von einer Seite</b><p>LEFT JOIN behält <b>alle</b> Zeilen der linken Tabelle, RIGHT JOIN alle der rechten, FULL JOIN beide.</p></div>
+          <div class="rule"><b>NULL heißt „kein Partner“</b><p>Hat eine Zeile keinen Partner, werden die Spalten der anderen Tabelle mit <b>NULL</b> aufgefüllt.</p></div>
+          <div class="rule"><b>PK-Tabelle links</b><p>Will man alle Zeilen der Tabelle mit dem <b>Primärschlüssel</b> sehen, steht sie links vom LEFT JOIN.</p></div>
+          <div class="rule"><b>„… ohne …“</b><p><code>LEFT JOIN … WHERE rechts.spalte IS NULL</code> findet die Zeilen ohne Partner.</p></div>
+          <div class="rule"><b>Mindestens so viele Zeilen</b><p>Ein LEFT JOIN liefert nie weniger Zeilen als die linke Tabelle hat – und nie weniger als der INNER JOIN.</p></div>
+          <div class="rule"><b>Filter rechts → ins ON</b><p>Ein Filter auf die rechte Tabelle im WHERE macht aus dem LEFT JOIN wieder einen INNER JOIN.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>8 · Outer-Join-Labor: Probier's selbst</h3>
+        <p>Wähle Tabellen, ON-Bedingung und Join-Art. Gelb markierte Zeilen wurden mit NULL aufgefüllt. Mit dem Schalter
+          siehst du nur die Zeilen <b>ohne</b> Partner. Probier auch: Was ändert sich, wenn du die Tabellen vertauschst?
+          <span class="muted">(Ergebnis und Boxenstopp enthalten hier nur den Monaco GP 2024, Vertrag nur 2024.)</span></p>
+        <div id="outer-lab" class="panel"></div>
+      </div>
+    </section>
+
+    <!-- ============================== TEIL 2 ============================== -->
+    <section id="teil2">
+      <h2 class="part"><span>Teil 2</span> Übungen</h2>
+      <p>Löse die Aufgaben, klicke auf <b>Prüfen</b> – und erst wenn du nicht weiterkommst auf <b>Lösung anzeigen</b>.</p>
+      <div id="exercises" class="exercises"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <nav aria-labelledby="ft-kapitel">
+        <h2 id="ft-kapitel">Kapitel</h2>
+        <ul>
+          <li><a href="index.html">Übersicht</a></li>
+          <li><a href="filter.html">01 Filtern</a></li>
+          <li><a href="join.html">02 INNER JOIN</a></li>
+          <li><a href="outerjoin.html" aria-current="page">03 OUTER JOIN</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Material</h2>
+        <ul>
+          <li><a href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" rel="noopener">Datenbankdiagramm <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <nav aria-labelledby="ft-recht">
+        <h2 id="ft-recht">Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="impressum.html#datenschutz">Datenschutz</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap"><p class="footer-note">Formel1DB mit fiktiven Übungsdaten – Ergebnisse zufällig erzeugt · kein offizielles Angebot der Formel 1</p></div>
+  </footer>
+
+  <script src="js/common/nav.js"></script>
+  <script src="js/common/data.js"></script>
+  <script src="js/common/tableView.js"></script>
+  <script src="js/common/stepPlayer.js"></script>
+  <script src="js/common/rowFlight.js"></script>
+  <script src="js/join/joinEngine.js"></script>
+  <script src="js/join/joinAnimation.js"></script>
+  <script src="js/join/joinLab.js"></script>
+  <script src="js/outerjoin/outerJoinScenarios.js"></script>
+  <script src="js/exercises/exercise.js"></script>
+  <script src="js/exercises/predictionQuiz.js"></script>
+  <script src="js/exercises/resultPickExercise.js"></script>
+  <script src="js/exercises/clozeExercise.js"></script>
+  <script src="js/exercises/dragMatchExercise.js"></script>
+  <script src="js/outerjoin/outerJoinExercises.js"></script>
+  <script src="js/outerjoin/outerJoinPage.js"></script>
+</body>
+</html>

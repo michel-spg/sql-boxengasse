@@ -12,6 +12,7 @@ desktop.ini
 
 # test / tool output
 .playwright-cli/
+.playwright-mcp/
 node_modules/
 *.log
 

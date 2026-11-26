@@ -13,7 +13,8 @@
       <a class="brand" href="index.html" aria-current="page"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
       <nav class="chapter-nav" aria-label="Kapitel">
         <a href="filter.html"><span class="nr">01</span> Filtern</a>
-        <a href="join.html"><span class="nr">02</span> INNER JOIN</a>
+        <a href="join.html"><span class="nr">02</span> INNER<span class="nav-long"> JOIN</span></a>
+        <a href="outerjoin.html"><span class="nr">03</span> OUTER<span class="nav-long"> JOIN</span></a>
       </nav>
     </div>
   </header>
@@ -53,6 +54,20 @@
           <li>Join-Ketten über mehrere Tabellen</li>
           <li>Join-Labor zum Ausprobieren</li>
           <li>4 Übungen, u. a. mit Drag &amp; Drop</li>
+        </ul>
+        <span class="chapter-go">Los geht's →</span>
+      </a>
+      <a class="chapter" href="outerjoin.html">
+        <span class="chapter-nr">03</span>
+        <h2>OUTER JOIN</h2>
+        <p class="chapter-sub">Auch die Zeilen ohne Partner behalten</p>
+        <code class="chapter-sql">SELECT … FROM Land l<br><mark>LEFT JOIN Fahrer f ON l.La_ID = f.F_La_ID</mark></code>
+        <ul>
+          <li>Animation: INNER, LEFT, RIGHT, FULL im Vergleich</li>
+          <li>Woher die NULL-Spalten kommen</li>
+          <li>Muster „ohne Partner“: LEFT JOIN … IS NULL</li>
+          <li>COALESCE, Fangfrage und die ON-Falle</li>
+          <li>Outer-Join-Labor und 4 Übungen</li>
         </ul>
         <span class="chapter-go">Los geht's →</span>
       </a>
@@ -98,6 +113,7 @@
           <li><a href="index.html" aria-current="page">Übersicht</a></li>
           <li><a href="filter.html">01 Filtern</a></li>
           <li><a href="join.html">02 INNER JOIN</a></li>
+          <li><a href="outerjoin.html">03 OUTER JOIN</a></li>
         </ul>
       </nav>
       <div>
