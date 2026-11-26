@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SQL Boxengasse</title>
+  <meta name="description" content="Interaktive Lern-Webapp für den Einstieg in SQL mit Daten aus der Formel1DB: Filtern, INNER JOIN und OUTER JOIN verstehen und üben.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#15151e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -11,13 +15,19 @@
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="index.html" aria-current="page"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
-      <nav class="chapter-nav" aria-label="Kapitel">
-        <a href="filter.html"><span class="nr">01</span> Filtern</a>
-        <a href="join.html"><span class="nr">02</span> INNER<span class="nav-long"> JOIN</span></a>
-        <a href="outerjoin.html"><span class="nr">03</span> OUTER<span class="nav-long"> JOIN</span></a>
+      <nav class="chapter-nav" aria-label="Hauptnavigation">
+        <button class="menu-button" type="button" popovertarget="chapter-menu" aria-controls="chapter-menu">
+          <span class="burger" aria-hidden="true"></span>Menü
+        </button>
+        <ul id="chapter-menu" class="chapter-menu" popover="auto">
+          <li><a href="filter.html"><span class="nr">01</span> Filtern</a></li>
+          <li><a href="join.html"><span class="nr">02</span> INNER JOIN</a></li>
+          <li><a href="outerjoin.html"><span class="nr">03</span> OUTER JOIN</a></li>
+        </ul>
       </nav>
     </div>
   </header>
+  <script src="js/common/siteMenu.js"></script>
 
   <div class="hero hero-landing">
     <div class="checker" aria-hidden="true"></div>
@@ -30,7 +40,7 @@
   <main id="main" class="wrap">
     <section class="chapters" aria-label="Kapitel">
       <a class="chapter" href="filter.html">
-        <span class="chapter-nr">01</span>
+        <span class="chapter-nr" aria-hidden="true">01</span>
         <h2>Filtern</h2>
         <p class="chapter-sub">Eine Tabelle – genau die richtigen Zeilen</p>
         <code class="chapter-sql">SELECT … FROM Fahrer<br><mark>WHERE F_Nummer &gt; 20</mark></code>
@@ -44,7 +54,7 @@
         <span class="chapter-go">Los geht's →</span>
       </a>
       <a class="chapter" href="join.html">
-        <span class="chapter-nr">02</span>
+        <span class="chapter-nr" aria-hidden="true">02</span>
         <h2>INNER JOIN</h2>
         <p class="chapter-sub">Mehrere Tabellen zusammenführen</p>
         <code class="chapter-sql">SELECT … FROM Fahrer f<br><mark>INNER JOIN Land l ON f.F_La_ID = l.La_ID</mark></code>
@@ -58,7 +68,7 @@
         <span class="chapter-go">Los geht's →</span>
       </a>
       <a class="chapter" href="outerjoin.html">
-        <span class="chapter-nr">03</span>
+        <span class="chapter-nr" aria-hidden="true">03</span>
         <h2>OUTER JOIN</h2>
         <p class="chapter-sub">Auch die Zeilen ohne Partner behalten</p>
         <code class="chapter-sql">SELECT … FROM Land l<br><mark>LEFT JOIN Fahrer f ON l.La_ID = f.F_La_ID</mark></code>
@@ -89,7 +99,7 @@
           <code>La_</code> = Land … Ein Fremdschlüssel wie <code>F_La_ID</code> heißt: „Spalte der Tabelle Fahrer, zeigt auf <code>La_ID</code>“.</p>
       </div>
       <a class="diagram" href="img/Formel1DB-Datenbankdiagramm.png" target="_blank" title="Diagramm in voller Größe öffnen">
-        <img src="img/Formel1DB-Datenbankdiagramm.png" alt="Datenbankdiagramm der Formel1DB mit allen Tabellen und Fremdschlüsseln">
+        <img src="img/Formel1DB-Datenbankdiagramm.png" width="1844" height="1642" loading="lazy" decoding="async" alt="Datenbankdiagramm der Formel1DB mit allen Tabellen und Fremdschlüsseln">
         <span>Diagramm vergrößern ↗</span>
       </a>
     </section>
@@ -132,5 +142,6 @@
     </div>
     <div class="wrap"><p class="footer-note">Formel1DB mit fiktiven Übungsdaten – Ergebnisse zufällig erzeugt · kein offizielles Angebot der Formel 1</p></div>
   </footer>
+  <script src="js/common/scrollRegions.js"></script>
 </body>
 </html>

@@ -13,14 +13,14 @@ class DragMatchExercise extends Exercise {
     body.innerHTML = `
       <div class="dd-pool" data-zone="pool">
         ${Exercise.shuffle(items).map((it) => `
-          <div class="card" draggable="true" tabindex="0" data-id="${it.id}">
+          <div class="card" draggable="true" tabindex="0" role="button" aria-pressed="false" data-id="${it.id}">
             <b>${it.label}</b><small>${it.sub}</small>
           </div>`).join('')}
       </div>
       <div class="dd-zones">
         ${zones.map((z) => `
           <div class="zone" data-zone="${z.key}">
-            <div class="zone-head"><b>${z.label}</b><small>${z.sub}</small></div>
+            <button type="button" class="zone-head"><b>${z.label}</b><small>${z.sub}</small></button>
             <div class="zone-drop"></div>
           </div>`).join('')}
       </div>`;
@@ -67,6 +67,7 @@ class DragMatchExercise extends Exercise {
       const target = zoneEl.dataset.zone === 'pool' ? zoneEl : zoneEl.querySelector('.zone-drop');
       target.appendChild(card);
       card.classList.remove('right', 'wrong', 'selected');
+      card.setAttribute('aria-pressed', 'false');
       this.selected = null;
     };
 
@@ -79,9 +80,9 @@ class DragMatchExercise extends Exercise {
       // click/keyboard alternative to dragging
       const select = (e) => {
         e.stopPropagation();
-        body.querySelectorAll('.card.selected').forEach((c) => c.classList.remove('selected'));
+        body.querySelectorAll('.card.selected').forEach((c) => { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
         this.selected = this.selected === card ? null : card;
-        if (this.selected) card.classList.add('selected');
+        if (this.selected) { card.classList.add('selected'); card.setAttribute('aria-pressed', 'true'); }
       };
       card.addEventListener('click', select);
       card.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), select(e)));

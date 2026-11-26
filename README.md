@@ -72,6 +72,8 @@ sql/formel1db.sql     Erstellskript der kompletten Formel1DB
 js/common/            von allen Kapiteln genutzt
   data.js             Auszug der Formel1DB als JS-Objekte (F1Data, F1ForeignKeys)
   tableView.js        Tabelle rendern und Zeilen markieren
+  siteMenu.js         Kapitelnavigation: Burger-Menü (Popover), sobald die Links nicht nebeneinander passen
+  scrollRegions.js    macht scrollbare Code-/Tabellenbereiche per Tastatur erreichbar
   stepPlayer.js       Basisklasse für Animationen (Play/Pause/Schritt, Sperre)
   rowFlight.js        "fliegende" Zeilen ins Ergebnis
 js/exercises/         Übungstypen (Basisklasse Exercise + Unterklassen)
@@ -115,7 +117,7 @@ Antworten in Übungen, die sich auf die ganze DB beziehen, wurden gegen diese Da
 2. Ordner `js/<kapitel>/` mit Animation/Labor, Übungskatalog und `<kapitel>Page.js` als Einstiegspunkt.
 3. Wiederverwenden: `TableView`, `StepPlayer`, `RowFlight`, Übungstypen aus `js/exercises/`.
 4. Fehlende Spalten/Tabellen in `js/common/data.js` ergänzen.
-5. Kachel in `index.html` ergänzen und die Breadcrumbs/Footer-Links der Nachbarkapitel anpassen.
+5. Kachel in `index.html` ergänzen und auf allen Seiten den Link im Menü (`chapter-menu`) und im Footer eintragen.
 6. **Diese README erweitern:** Zeile in der Kapiteltabelle, ggf. neue Übungstypen und Daten.
 
 ## Änderungsprotokoll
@@ -124,4 +126,6 @@ Antworten in Übungen, die sich auf die ganze DB beziehen, wurden gegen diese Da
 - **Kapitel 02 – INNER JOIN:** Seite `join.html`, Join-Animation und Join-Labor.
 - **Kapitel 03 – OUTER JOIN:** Seite `outerjoin.html`. `JoinEngine.join(…, type)` mit INNER/LEFT/RIGHT/FULL,
   `JoinAnimation` und `JoinLab` mit Option `joinTypes` (ohne Option unverändert wie in Kapitel 02),
-  `RowFlight` akzeptiert `null` für die aufgefüllte Seite. Topbar zeigt auf schmalen Bildschirmen „INNER“/„OUTER“.
+  `RowFlight` akzeptiert `null` für die aufgefüllte Seite.
+- **Mobile Ansicht & Barrierefreiheit:** Burger-Menü ohne fixen Breakpoint, Kontraste, Namen für alle Auswahlfelder,
+  Tastaturbedienung für Drag & Drop und Scrollbereiche, 44-px-Touch-Ziele, „Bewegung reduzieren“, Favicon und Meta-Angaben.

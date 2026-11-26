@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SQL OUTER JOIN</title>
+  <meta name="description" content="SQL OUTER JOIN verstehen: LEFT, RIGHT und FULL JOIN mit Animation, Labor und Übungen.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#15151e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -11,13 +15,19 @@
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="index.html"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
-      <nav class="chapter-nav" aria-label="Kapitel">
-        <a href="filter.html"><span class="nr">01</span> Filtern</a>
-        <a href="join.html"><span class="nr">02</span> INNER<span class="nav-long"> JOIN</span></a>
-        <a href="outerjoin.html" aria-current="page"><span class="nr">03</span> OUTER<span class="nav-long"> JOIN</span></a>
+      <nav class="chapter-nav" aria-label="Hauptnavigation">
+        <button class="menu-button" type="button" popovertarget="chapter-menu" aria-controls="chapter-menu">
+          <span class="burger" aria-hidden="true"></span>Menü
+        </button>
+        <ul id="chapter-menu" class="chapter-menu" popover="auto">
+          <li><a href="filter.html"><span class="nr">01</span> Filtern</a></li>
+          <li><a href="join.html"><span class="nr">02</span> INNER JOIN</a></li>
+          <li><a href="outerjoin.html" aria-current="page"><span class="nr">03</span> OUTER JOIN</a></li>
+        </ul>
       </nav>
     </div>
   </header>
+  <script src="js/common/siteMenu.js"></script>
 
   <div class="hero">
     <div class="checker" aria-hidden="true"></div>
@@ -80,15 +90,15 @@ WHERE  <i>Filter</i>;</pre>
         <div class="tbl-scroll">
           <table class="data bands">
             <thead>
-              <tr><th>Join-Art</th><th><span class="band band-hit"></span>Treffer</th>
-                <th><span class="band band-left"></span>Zeilen links ohne Partner<br><small>(rechts NULL)</small></th>
-                <th><span class="band band-right"></span>Zeilen rechts ohne Partner<br><small>(links NULL)</small></th></tr>
+              <tr><th scope="col">Join-Art</th><th scope="col"><span class="band band-hit"></span>Treffer</th>
+                <th scope="col"><span class="band band-left"></span>Zeilen links ohne Partner<br><small>(rechts NULL)</small></th>
+                <th scope="col"><span class="band band-right"></span>Zeilen rechts ohne Partner<br><small>(links NULL)</small></th></tr>
             </thead>
             <tbody>
-              <tr><td><code>INNER JOIN</code></td><td class="yes">✔</td><td class="no">–</td><td class="no">–</td></tr>
-              <tr><td><code>LEFT JOIN</code></td><td class="yes">✔</td><td class="yes">✔</td><td class="no">–</td></tr>
-              <tr><td><code>RIGHT JOIN</code></td><td class="yes">✔</td><td class="no">–</td><td class="yes">✔</td></tr>
-              <tr><td><code>FULL JOIN</code></td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+              <tr><th scope="row"><code>INNER JOIN</code></th><td class="yes">✔</td><td class="no">–</td><td class="no">–</td></tr>
+              <tr><th scope="row"><code>LEFT JOIN</code></th><td class="yes">✔</td><td class="yes">✔</td><td class="no">–</td></tr>
+              <tr><th scope="row"><code>RIGHT JOIN</code></th><td class="yes">✔</td><td class="no">–</td><td class="yes">✔</td></tr>
+              <tr><th scope="row"><code>FULL JOIN</code></th><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
             </tbody>
           </table>
         </div>
@@ -264,5 +274,6 @@ WHERE r.R_ID IS NULL;   <i>-- 2 Zeilen ✔</i></pre>
   <script src="js/exercises/dragMatchExercise.js"></script>
   <script src="js/outerjoin/outerJoinExercises.js"></script>
   <script src="js/outerjoin/outerJoinPage.js"></script>
+  <script src="js/common/scrollRegions.js"></script>
 </body>
 </html>

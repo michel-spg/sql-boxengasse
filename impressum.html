@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Impressum</title>
   <meta name="robots" content="noindex">
+  <meta name="description" content="Impressum, Datenschutz und Hinweise zur Lern-Webapp SQL Boxengasse.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#15151e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -12,13 +16,19 @@
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="index.html"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
-      <nav class="chapter-nav" aria-label="Kapitel">
-        <a href="filter.html"><span class="nr">01</span> Filtern</a>
-        <a href="join.html"><span class="nr">02</span> INNER<span class="nav-long"> JOIN</span></a>
-        <a href="outerjoin.html"><span class="nr">03</span> OUTER<span class="nav-long"> JOIN</span></a>
+      <nav class="chapter-nav" aria-label="Hauptnavigation">
+        <button class="menu-button" type="button" popovertarget="chapter-menu" aria-controls="chapter-menu">
+          <span class="burger" aria-hidden="true"></span>Menü
+        </button>
+        <ul id="chapter-menu" class="chapter-menu" popover="auto">
+          <li><a href="filter.html"><span class="nr">01</span> Filtern</a></li>
+          <li><a href="join.html"><span class="nr">02</span> INNER JOIN</a></li>
+          <li><a href="outerjoin.html"><span class="nr">03</span> OUTER JOIN</a></li>
+        </ul>
       </nav>
     </div>
   </header>
+  <script src="js/common/siteMenu.js"></script>
 
   <div class="hero hero-small">
     <div class="checker" aria-hidden="true"></div>
@@ -29,7 +39,7 @@
 
   <main id="main" class="wrap legal">
     <section class="section">
-      <h3>Offenlegung gemäß § 25 Mediengesetz</h3>
+      <h2>Offenlegung gemäß § 25 Mediengesetz</h2>
       <dl>
         <dt>Medieninhaber</dt>
         <dd>Philip Michel</dd>
@@ -41,7 +51,7 @@
     </section>
 
     <section class="section">
-      <h3>Hinweis zu den Daten</h3>
+      <h2>Hinweis zu den Daten</h2>
       <p>Alle Beispiele verwenden die Übungsdatenbank <b>Formel1DB</b>. Namen von Fahrern, Teams und Strecken orientieren sich
         an der Realität. <b>Ergebnisse, Platzierungen, Punkte, Ausfälle, Rundenzeiten und Boxenstopps sind zufällig erzeugt</b>
         und entsprechen nicht den tatsächlichen Rennen.</p>
@@ -51,7 +61,7 @@
     </section>
 
     <section class="section" id="datenschutz">
-      <h3>Datenschutz</h3>
+      <h2>Datenschutz</h2>
       <p>Diese Webapp selbst verarbeitet <b>keine personenbezogenen Daten</b>: Es gibt keine Anmeldung, keine Cookies, kein
         Tracking und keine Analyse-Werkzeuge. Schriften und alle anderen Dateien werden vom selben Server geladen, es werden
         keine Inhalte von Drittanbietern eingebunden. Eingaben in Übungen bleiben im Browser und werden nicht gespeichert
@@ -64,7 +74,7 @@
     </section>
 
     <section class="section">
-      <h3>Schriften</h3>
+      <h2>Schriften</h2>
       <p>Verwendet werden <i>Titillium Web</i> und <i>JetBrains Mono</i> unter der SIL Open Font License 1.1
         (siehe <code>fonts/OFL-*.txt</code>).</p>
     </section>
@@ -97,5 +107,6 @@
     </div>
     <div class="wrap"><p class="footer-note">Formel1DB mit fiktiven Übungsdaten – Ergebnisse zufällig erzeugt · kein offizielles Angebot der Formel 1</p></div>
   </footer>
+  <script src="js/common/scrollRegions.js"></script>
 </body>
 </html>

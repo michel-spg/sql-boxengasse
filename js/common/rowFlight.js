@@ -11,7 +11,9 @@ class RowFlight {
    * @param {number} duration milliseconds
    */
   static async fly(sources, target, duration) {
-    target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (reduceMotion) return; // the new row simply appears
     const to = target.getBoundingClientRect();
     const part = to.width / sources.length;
     const flights = sources.map((source, i) => {

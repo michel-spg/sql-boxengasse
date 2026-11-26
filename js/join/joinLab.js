@@ -86,7 +86,7 @@ class JoinLab {
       <div class="tbl-title">Ergebnis: ${pairs.length} Zeile${pairs.length === 1 ? '' : 'n'}
         <span class="muted">${compareInfo}${outerInfo}</span></div>
       <div class="tbl-scroll tall"><table class="data">
-        <thead><tr>${header.map((h, i) => `<th class="${keyIdx.includes(i) ? 'key' : ''}">${h}</th>`).join('')}</tr></thead>
+        <thead><tr>${header.map((h, i) => `<th scope="col" class="${keyIdx.includes(i) ? 'key' : ''}">${h}</th>`).join('')}</tr></thead>
         <tbody>${rowsHtml || `<tr><td colspan="${header.length}" class="empty">– keine einzige Zeile passt –</td></tr>`}</tbody>
       </table></div>`;
 

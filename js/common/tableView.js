@@ -29,7 +29,7 @@ class TableView {
       <div class="tbl-title">${this.title}${aliasHtml}</div>
       <div class="tbl-scroll">
         <table class="data">
-          <thead><tr>${this.columns.map((c) => `<th class="${this.#keyClass(c)}">${c}</th>`).join('')}</tr></thead>
+          <thead><tr>${this.columns.map((c) => `<th scope="col" class="${this.#keyClass(c)}">${c}</th>`).join('')}</tr></thead>
           <tbody></tbody>
         </table>
       </div>`;

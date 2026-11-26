@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SQL Filtern</title>
+  <meta name="description" content="SQL filtern mit WHERE: Animation, Filter-Werkstatt und Übungen mit der Formel1DB.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#15151e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -11,13 +15,19 @@
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="index.html"><span class="brand-flag" aria-hidden="true"></span><span class="brand-name">SQL Boxengasse</span></a>
-      <nav class="chapter-nav" aria-label="Kapitel">
-        <a href="filter.html" aria-current="page"><span class="nr">01</span> Filtern</a>
-        <a href="join.html"><span class="nr">02</span> INNER<span class="nav-long"> JOIN</span></a>
-        <a href="outerjoin.html"><span class="nr">03</span> OUTER<span class="nav-long"> JOIN</span></a>
+      <nav class="chapter-nav" aria-label="Hauptnavigation">
+        <button class="menu-button" type="button" popovertarget="chapter-menu" aria-controls="chapter-menu">
+          <span class="burger" aria-hidden="true"></span>Menü
+        </button>
+        <ul id="chapter-menu" class="chapter-menu" popover="auto">
+          <li><a href="filter.html" aria-current="page"><span class="nr">01</span> Filtern</a></li>
+          <li><a href="join.html"><span class="nr">02</span> INNER JOIN</a></li>
+          <li><a href="outerjoin.html"><span class="nr">03</span> OUTER JOIN</a></li>
+        </ul>
       </nav>
     </div>
   </header>
+  <script src="js/common/siteMenu.js"></script>
 
   <div class="hero">
     <div class="checker" aria-hidden="true"></div>
@@ -173,5 +183,6 @@ ORDER BY <i>Spalte</i> DESC;   -- in welcher Reihenfolge?</pre>
   <script src="js/exercises/resultPickExercise.js"></script>
   <script src="js/filter/filterExercises.js"></script>
   <script src="js/filter/filterPage.js"></script>
+  <script src="js/common/scrollRegions.js"></script>
 </body>
 </html>

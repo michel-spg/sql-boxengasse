@@ -14,9 +14,9 @@ class OnConditionExercise extends Exercise {
         <div class="on-row" data-p="${i}">
           <code>FROM ${p.left} ${p.leftAlias} INNER JOIN ${p.right} ${p.rightAlias}</code>
           <div class="on-cond"><span class="kw">ON</span>
-            ${p.leftAlias}.<select data-side="0">${options(p.left)}</select>
+            ${p.leftAlias}.<select data-side="0" aria-label="Aufgabe ${i + 1}: Spalte aus ${p.left}">${options(p.left)}</select>
             <span class="kw">=</span>
-            ${p.rightAlias}.<select data-side="1">${options(p.right)}</select>
+            ${p.rightAlias}.<select data-side="1" aria-label="Aufgabe ${i + 1}: Spalte aus ${p.right}">${options(p.right)}</select>
             <span class="mark"></span>
           </div>
         </div>`).join('')}

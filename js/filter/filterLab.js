@@ -102,7 +102,7 @@ class FilterLab {
   }
 
   #renderTable(columns, entries, hitCount, total, keyColumns) {
-    const head = ['WHERE', ...columns].map((c) => `<th class="${keyColumns.includes(c) ? 'key' : ''}">${c}</th>`).join('');
+    const head = ['WHERE', ...columns].map((c) => `<th scope="col" class="${keyColumns.includes(c) ? 'key' : ''}">${c}</th>`).join('');
     const body = entries.map(({ row, result }) => `
       <tr class="${result === true ? '' : 'dropped'}">
         <td>${SqlCondition.truthBadge(result)}</td>
@@ -145,21 +145,21 @@ class FilterLab {
   #renderShell() {
     const tables = Object.keys(this.tables).map((t) => `<option>${t}</option>`).join('');
     const ops = FilterLab.OPERATORS.map((o) => `<option>${o}</option>`).join('');
-    const line = (p) => `
-      <select data-role="${p}-col"></select>
-      <select data-role="${p}-op">${ops}</select>
-      <input data-role="${p}-v1" class="txt" autocomplete="off" spellcheck="false">
+    const line = (p, nr) => `
+      <select data-role="${p}-col" aria-label="Bedingung ${nr}: Spalte"></select>
+      <select data-role="${p}-op" aria-label="Bedingung ${nr}: Operator">${ops}</select>
+      <input data-role="${p}-v1" class="txt" autocomplete="off" spellcheck="false" aria-label="Bedingung ${nr}: Wert">
       <span class="kw" data-role="${p}-and">AND</span>
-      <input data-role="${p}-v2" class="txt" autocomplete="off" spellcheck="false" placeholder="Wert">`;
+      <input data-role="${p}-v2" class="txt" autocomplete="off" spellcheck="false" placeholder="Wert" aria-label="Bedingung ${nr}: zweiter Wert">`;
     this.root.innerHTML = `
       <div class="lab-form">
-        <div class="lab-line"><span class="kw">FROM</span><select data-role="table">${tables}</select></div>
-        <div class="lab-line"><span class="kw">WHERE</span>${line('c1')}</div>
+        <div class="lab-line"><span class="kw">FROM</span><select data-role="table" aria-label="Tabelle">${tables}</select></div>
+        <div class="lab-line"><span class="kw">WHERE</span>${line('c1', 1)}</div>
         <div class="lab-line"><span class="kw"></span>
-          <select data-role="connector"><option value="">+ zweite Bedingung …</option><option>AND</option><option>OR</option></select></div>
-        <div class="lab-line c2-line"><span class="kw"></span>${line('c2')}</div>
-        <div class="lab-line"><span class="kw">ORDER BY</span><select data-role="order-col"></select>
-          <select data-role="order-dir"><option>ASC</option><option>DESC</option></select></div>
+          <select data-role="connector" aria-label="Verknüpfung mit zweiter Bedingung"><option value="">+ zweite Bedingung …</option><option>AND</option><option>OR</option></select></div>
+        <div class="lab-line c2-line"><span class="kw"></span>${line('c2', 2)}</div>
+        <div class="lab-line"><span class="kw">ORDER BY</span><select data-role="order-col" aria-label="Sortierspalte"></select>
+          <select data-role="order-dir" aria-label="Sortierrichtung"><option>ASC</option><option>DESC</option></select></div>
         <label class="check"><input type="checkbox" data-role="only-hits"> nur Treffer anzeigen</label>
       </div>
       <pre class="sql" data-role="sql"></pre>

@@ -8,14 +8,14 @@
  */
 class ClozeExercise extends Exercise {
   renderBody(body) {
-    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     body.innerHTML = `<div class="on-list">
       ${this.config.items.map((it, i) => `
         <div class="on-row" data-i="${i}">
           <div>${it.task}</div>
           <div class="on-cond">
             <code>${esc(it.before)}</code>
-            <select><option value="">– wählen –</option>
+            <select aria-label="Lücke ${i + 1}: ${esc(it.task.replace(/<[^>]*>/g, ''))}"><option value="">– wählen –</option>
               ${Exercise.shuffle(it.options).map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}
             </select>
             ${it.after ? `<code>${esc(it.after)}</code>` : ''}
