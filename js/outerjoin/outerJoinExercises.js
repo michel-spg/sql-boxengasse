@@ -56,6 +56,7 @@ const OuterJoinExercises = [
       title: 'Ü2 · Was kommt raus?',
       level: 'leicht',
       task: 'Hier siehst du einen kleinen Auszug aus Land und Fahrer. Welche Zeilen liefert der LEFT JOIN?',
+      hint: 'Geh jedes Land durch: Welche Fahrer passen dazu? Und was passiert mit einem Land, zu dem kein Fahrer passt?',
       sql: 'SELECT l.La_Name, f.F_Zuname\nFROM Land l\n<mark>LEFT JOIN</mark> Fahrer f ON l.La_ID = f.F_La_ID;',
       tables: [
         { title: 'Land (Auszug)', columns: ['La_ID', 'La_Name'], keyColumns: ['La_ID'],

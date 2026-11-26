@@ -4,7 +4,8 @@
  *
  * config.sql: query (HTML)
  * config.tables: [{title, columns, rows}] input tables shown to the student
- * config.candidates: [{text, correct, why}]
+ * config.candidates: [{text, correct, why}]   why is only shown with the solution
+ * config.hint: optional tip shown when the answer is wrong (without giving away the solution)
  */
 class ResultPickExercise extends Exercise {
   renderBody(body) {
@@ -39,7 +40,7 @@ class ResultPickExercise extends Exercise {
     });
     return errors === 0
       ? { ok: true, message: 'Genau diese Zeilen liefert die Abfrage!' }
-      : { ok: false, message: `${errors} Zeile(n) falsch beurteilt (rot). Prüfe für jede Zeile: Gibt es einen Partner UND ist die WHERE-Bedingung erfüllt?` };
+      : { ok: false, message: `${errors} Zeile(n) falsch beurteilt (rot). ${this.config.hint ?? 'Prüfe für jede Zeile: Gibt es einen Partner UND ist die WHERE-Bedingung erfüllt?'}` };
   }
 
   applySolution() {
